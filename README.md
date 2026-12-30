@@ -23,12 +23,12 @@ node --test            # 54/54 tests
 
 `index.html` is the exact page `server.mjs` renders (a test keeps them in sync); it imports `./policy.mjs` relatively, so both files must be deployed side by side. Note: opening `index.html` via `file://` may be blocked by browser module CORS rules — serve it over HTTP(S) instead.
 
-The demo is **SANDBOX/MOCK**: no real money, no real card numbers, no deposit, no Vibed API call yet. Create a guarded card, fire agent payment presets (cloud bill, AI credits, gambling, over-limit, wrong currency), approve consent as owner, freeze the card, and read the audit log. The "Run 60-second demo script" button plays the whole story. The page imports the exact `policy.mjs` the tests cover and makes zero external requests.
+The demo is **SANDBOX/MOCK**: no real money, no real card numbers, no deposit. The browser demo itself makes no Vibed API call; the real Vibed sandbox proof run is documented in SANDBOX-EVIDENCE.md. Create a guarded card, fire agent payment presets (cloud bill, AI credits, gambling, over-limit, wrong currency), approve consent as owner, freeze the card, and read the audit log. The "Run 60-second demo script" button plays the whole story. The page imports the exact `policy.mjs` the tests cover and makes zero external requests.
 
 ## Files
 
 - `policy.mjs` — policy engine: per-tx consent gate, cumulative daily limit (Jakarta-midnight reset), forbidden categories, category/merchant allowlists, freeze, currency check, velocity limit, idempotency, integer-cent money, audit log.
-- `adapter.mjs` — Vibed Cards sandbox client mapped to the verified docs (2026-12-30): policy-first gate (blocked/consent verdicts never reach the network), mock mode with zero network without a key, refuses any key not starting `vbd_test_`, unique Idempotency-Key per POST, key-redacted errors. Not yet run against the real sandbox — needs a test key.
+- `adapter.mjs` — Vibed Cards sandbox client mapped to the verified docs (2026-12-30): policy-first gate (blocked/consent verdicts never reach the network), mock mode with zero network without a key, refuses any key not starting `vbd_test_`, unique Idempotency-Key per POST, key-redacted errors. Real sandbox proof run completed 2026-12-30, see SANDBOX-EVIDENCE.md.
 - `prove-sandbox.mjs` — one-command judge proof once a test key exists (issue → topup → policy-approved simulate → policy block with zero network → freeze → simulate declined); refuses to run without a key.
 - `INTEGRATION.md` — exact steps when the test key arrives, proof sequence, and honest claim wording before/after integration is proven.
 - `index.html` — static deployable demo page (same UI as `server.mjs`, imports `./policy.mjs`, zero external requests); deploy next to `policy.mjs` on any static host.
@@ -48,9 +48,9 @@ The demo is **SANDBOX/MOCK**: no real money, no real card numbers, no deposit, n
 - Winners pass a basic identity check before payout. Indonesia is not explicitly excluded on pages read, but eligibility is not explicitly confirmed either.
 - Judging: real users/usage, product quality, depth of Vibed use, Solana use, originality. Community choice = votes from Vibed accounts.
 
-## Waiting on (not this build lane)
+## Status
 
-1. Test key (dashboard → API keys → Create test key) → run `prove-sandbox.mjs` per INTEGRATION.md, save evidence, then update submission claims. Adapter already wired to verified docs; live sandbox run not yet proven.
+Submitted to the Vibed hackathon, editable until 7 Jan 2027 UTC. Real Vibed sandbox proof completed 2026-12-30: test virtual card issued, $50 top-up, $12 approved purchase, freeze, $15 declined, all livemode false. Evidence: SANDBOX-EVIDENCE.md. Live demo: https://raw.githack.com/Mrgon134/agentspend-guard/main/index.html
 2. Public deploy of the demo + recorded video + real sandbox testers/votes before 7 Jan.
 3. Token decision and any fee/signing: bowo's call only, nothing launched or paid.
 4. Winner identity check at payout: bowo's step.

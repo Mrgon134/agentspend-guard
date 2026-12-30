@@ -279,7 +279,7 @@ export function renderPage() {
 <header class="hero">
   <div>
     <p class="eyebrow">Policy-controlled cards for AI agents</p>
-    <h1>Give your agent a card it <em>cannot abuse.</em></h1>
+    <h1>Give your agent a virtual card it <em>cannot abuse.</em></h1>
     <p class="lede">The owner sets the rules once. Every payment the agent attempts is
     <b>approved</b>, <b>blocked</b>, or <b>held for human consent</b> — before any money
     moves, with a full audit log. The agent never sees the card number.</p>
