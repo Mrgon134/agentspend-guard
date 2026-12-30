@@ -288,7 +288,7 @@ export function renderPage() {
       <button id="btn-create" class="ghost">Create a sandbox card</button>
     </div>
     <p class="hero-note">SANDBOX / MOCK DEMO. No real money, no real card numbers, no deposit.
-    This page runs the open policy engine locally in your browser; it does not call the Vibed API yet.
+    This page runs the open policy engine locally in your browser. The same verdicts already ran against the real Vibed sandbox, evidence in the repo.
     That wiring happens with sandbox keys. Nothing here is a live card product.</p>
     <div class="proof">
       <div><b>54</b><span>tests green</span></div>

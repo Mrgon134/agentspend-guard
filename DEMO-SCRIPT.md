@@ -1,4 +1,4 @@
-# KartuAgen — 60–90 second demo script
+# AgentSpend Guard — 60–90 second demo script
 
 For judges and voters. Simple English. Record the screen while clicking
 **"Run 60-second demo script"** on the demo page (`node server.mjs` →
@@ -10,7 +10,7 @@ what the demo actually does; it is a sandbox/mock, and we say so on screen.
 **[0:00 — Hook, card visual on screen]**
 "AI agents can write code, book servers, buy API credits. But would you give
 your agent your real card? One bug, one prompt injection, and it can spend
-everything. KartuAgen is a card your agent cannot abuse."
+everything. AgentSpend Guard is a virtual card your agent cannot abuse."
 
 **[0:12 — Create card]**
 "The owner sets the policy first: 25 USDC per transaction, 120 per day,
@@ -36,11 +36,11 @@ daily limit. And if anything looks wrong, the owner freezes the card in one
 click. Every attempt after that is stopped."
 
 **[1:10 — Proof + close]**
-"Under the hood this is a tested policy engine: 36 automated tests covering
+"Under the hood this is a tested policy engine: 54 automated tests covering
 limits, freeze, currency, duplicate payments, and a runaway-agent rate
-limit. Next step: wire the same verdicts into the Vibed Cards API sandbox,
-so Indonesian freelancers can give their agents a USDC card with guardrails.
-KartuAgen: agent spending, human rules."
+limit. And the same verdicts already ran against the real Vibed sandbox: approved
+forwarded, gambling and consent-held attempts never reached the issuer.
+AgentSpend Guard: agent spending, human rules."
 
 ---
 
@@ -57,7 +57,7 @@ KartuAgen: agent spending, human rules."
 ## Honesty notes for the presenter
 
 - Say "sandbox/mock" out loud; the banner on the page says it too.
-- Do not claim a live Vibed integration. Say: "policy engine done and tested,
-  Vibed sandbox wiring is the next step with sandbox keys."
+- Do not claim live cards or real users. Say: "policy engine tested, real
+  Vibed sandbox proof run completed, evidence in the repo."
 - Do not invent users, revenue, or partnerships. The only numbers are the
-  demo amounts and the 36 passing tests.
+  demo amounts and the 54 passing tests.

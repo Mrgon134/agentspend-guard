@@ -1,0 +1,125 @@
+{
+  "run_at": "2026-12-30T06:07:10.456Z",
+  "mode": "vibed-sandbox",
+  "attempts": [
+    {
+      "label": "cloud bill",
+      "amount": 12,
+      "merchant": "Hetzner",
+      "category": "cloud",
+      "policy_verdict": "approved",
+      "policy_code": "approved",
+      "issuer_calls_made": 1,
+      "issuer": {
+        "transaction_id": "tx_test_r6v5pvhmi6",
+        "status": "success",
+        "card_balance_usd": 38
+      }
+    },
+    {
+      "label": "gambling site",
+      "amount": 15,
+      "merchant": "BetSite",
+      "category": "gambling",
+      "policy_verdict": "blocked: category forbidden by policy",
+      "policy_code": "category_forbidden",
+      "issuer_calls_made": 0,
+      "issuer": null
+    },
+    {
+      "label": "big purchase",
+      "amount": 80,
+      "merchant": "CloudCo",
+      "category": "cloud",
+      "policy_verdict": "consent_required: over limit",
+      "policy_code": "consent_required",
+      "issuer_calls_made": 0,
+      "issuer": null
+    },
+    {
+      "label": "after freeze (policy)",
+      "amount": 12,
+      "merchant": "Hetzner",
+      "category": "cloud",
+      "policy_verdict": "blocked: card frozen",
+      "policy_code": "card_frozen",
+      "issuer_calls_made": 0,
+      "issuer": null
+    }
+  ],
+  "balance_before_usd": 937.95,
+  "card_id": "card_test_online_eae3qn70ks",
+  "topup": {
+    "amount_usd": 50,
+    "status": "processing"
+  },
+  "freeze": {
+    "issuer_status": "frozen"
+  },
+  "frozen_issuer_check": {
+    "note": "direct issuer-side check on frozen card, separate from policy attempts",
+    "transaction_id": "tx_test_5mzxjlht4g",
+    "status": "declined",
+    "decline_reason": "Declined (simulated)",
+    "card_balance_usd": 38
+  },
+  "transactions": [
+    {
+      "id": "tx_test_5mzxjlht4g",
+      "description": "BETSITE",
+      "amount_usd": -15,
+      "status": "declined"
+    },
+    {
+      "id": "tx_test_r6v5pvhmi6",
+      "description": "HETZNER",
+      "amount_usd": -12,
+      "status": "success"
+    },
+    {
+      "id": "tx_test_aglzlkkdtj",
+      "description": "Top up",
+      "amount_usd": 50,
+      "status": "success"
+    }
+  ],
+  "balance_after_usd": 875.9,
+  "issuer_calls_total": 8,
+  "policy_audit": [
+    {
+      "seq": 1,
+      "type": "payment",
+      "amount": 12,
+      "merchant": "Hetzner",
+      "verdict": "approved"
+    },
+    {
+      "seq": 2,
+      "type": "payment",
+      "amount": 15,
+      "merchant": "BetSite",
+      "verdict": "blocked: category forbidden by policy"
+    },
+    {
+      "seq": 3,
+      "type": "payment",
+      "amount": 80,
+      "merchant": "CloudCo",
+      "verdict": "consent_required: over limit"
+    },
+    {
+      "seq": 4,
+      "type": "freeze",
+      "amount": null,
+      "merchant": null,
+      "verdict": "info: card frozen by owner"
+    },
+    {
+      "seq": 5,
+      "type": "payment",
+      "amount": 12,
+      "merchant": "Hetzner",
+      "verdict": "blocked: card frozen"
+    }
+  ]
+}

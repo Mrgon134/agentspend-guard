@@ -7,7 +7,7 @@ test('demo page is clearly labelled sandbox/mock with no live-card claim', () =>
   const html = renderPage();
   assert.match(html, /SANDBOX \/ MOCK DEMO/);
   assert.match(html, /No real money, no real card numbers, no deposit/);
-  assert.match(html, /does not call the Vibed API yet/);
+  assert.match(html, /already ran against the real Vibed sandbox/);
 });
 
 test('demo page has the full story: create, pay presets, freeze, audit log', () => {

@@ -10,4 +10,4 @@ Run 2026-12-30 12:55 WIB against the real Vibed sandbox API (livemode: false on 
 6. Simulate declined BETSITE $15: transaction tx_test_rov4t3yf0u declined, balance unchanged $38.
 7. Transactions list shows top-up + approved + declined. API balance after: $937.95 fake.
 
-Policy layer proof is separate and local: 54 automated tests, blocked/consent verdicts never reach the issuer (adapter mock-fetch tests). This file proves the issuer side is real sandbox, not mock.
+Policy layer: 54 automated tests. The connected policy-first flow is proven separately in INTEGRATED-PROOF.md (approved forwarded to sandbox, blocked/consent/frozen zero issuer calls). This file proves the issuer side is real sandbox, not mock.
